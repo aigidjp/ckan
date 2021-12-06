@@ -1115,7 +1115,7 @@ class PackageController(base.BaseController):
 
         # Deprecated: c.datastore_api - use h.action_url instead
         c.datastore_api = '%s/api/action' % \
-            config.get('ckan.site_url', '').rstrip('/')
+            config.get('ckan.site_url_pusher', '').rstrip('/')
 
         c.resource['can_be_previewed'] = self._resource_preview(
             {'resource': c.resource, 'package': c.package})
