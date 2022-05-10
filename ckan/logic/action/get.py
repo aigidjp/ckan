@@ -418,7 +418,7 @@ def _group_or_org_list(context, data_dict, is_org=False):
             for key in ('include_extras', 'include_tags', 'include_users',
                         'include_groups', 'include_followers'):
                 if key not in data_dict:
-                    data_dict[key] = False
+                    data_dict[key] = True
 
             group_list.append(logic.get_action(action)(context, data_dict))
     else:

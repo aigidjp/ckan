@@ -147,7 +147,7 @@ def make_map():
     map.redirect('/packages/{url:.*}', '/dataset/{url}')
     map.redirect('/package', '/dataset')
     map.redirect('/package/{url:.*}', '/dataset/{url}')
-    map.redirect('/ckan/{url:.*}', '/{url}')
+    #map.redirect('/ckan/{url:.*}', '/{url}')
 
     with SubMapper(map, controller='package') as m:
         m.connect('search', '/dataset', action='search',
@@ -302,6 +302,7 @@ def make_map():
     map.connect('/tag/{id}', controller='tag', action='read')
     # users
     map.redirect('/users/{url:.*}', '/user/{url}')
+    """
     with SubMapper(map, controller='user') as m:
         m.connect('/user/edit', action='edit')
         # Note: openid users have slashes in their ids, so need the wildcard
@@ -339,6 +340,7 @@ def make_map():
         m.connect('user_datasets', '/user/{id:.*}', action='read',
                   ckan_icon='sitemap')
         m.connect('user_index', '/user', action='index')
+    """
 
     with SubMapper(map, controller='revision') as m:
         m.connect('/revision', action='index')

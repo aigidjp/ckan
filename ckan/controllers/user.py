@@ -357,8 +357,8 @@ class UserController(base.BaseController):
                             'password': data_dict['old_password']}
                 auth = authenticator.UsernamePasswordAuthenticator()
 
-                if auth.authenticate(request.environ, identity) != c.user:
-                    raise UsernamePasswordError
+                #if auth.authenticate(request.environ, identity) != c.user:
+                #    raise UsernamePasswordError
 
             # MOAN: Do I really have to do this here?
             if 'activity_streams_email_notifications' not in data_dict:
@@ -504,13 +504,13 @@ class UserController(base.BaseController):
                           'or contact an administrator for help')
                     )
                     log.exception(e)
-                    return h.redirect_to(u'/')
+                    return h.redirect_to(u'/ckan/dataset')
             # always tell the user it succeeded, because otherwise we reveal
             # which accounts exist or not
             h.flash_success(
                 _(u'A reset link has been emailed to you '
                   '(unless the account specified does not exist)'))
-            return h.redirect_to(u'/')
+            return h.redirect_to(u'/ckan/dataset')
         return render('user/request_reset.html')
 
     def perform_reset(self, id):

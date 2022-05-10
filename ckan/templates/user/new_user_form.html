@@ -2,11 +2,12 @@
 
 <form id="user-register-form" action="" method="post">
   {{ form.errors(error_summary) }}
-  {{ form.input("name", id="field-username", label=_("Username"), placeholder=_("username"), value=data.name, error=errors.name, classes=["control-medium"], is_required=True) }}
-  {{ form.input("fullname", id="field-fullname", label=_("Full Name"), placeholder=_("Joe Bloggs"), value=data.fullname, error=errors.fullname, classes=["control-medium"]) }}
-  {{ form.input("email", id="field-email", label=_("Email"), type="email", placeholder=_("joe@example.com"), value=data.email, error=errors.email, classes=["control-medium"], is_required=True) }}
-  {{ form.input("password1", id="field-password", label=_("Password"), type="password", placeholder="••••••••", value=data.password1, error=errors.password1, classes=["control-medium"], is_required=True) }}
-  {{ form.input("password2", id="field-confirm-password", label=_("Confirm"), type="password", placeholder="••••••••", value=data.password2, error=errors.password1, classes=["control-medium"], is_required=True) }}
+  {{ form.input("name", id="field-username", label=_("ユーザー名（半角英数字、記号）"), placeholder=_("username"), value=data.name, error=errors.name, classes=["control-medium"], is_required=True) }}
+  {{ form.input("fullname", id="field-fullname", label=_("フルネーム（日本語可）"), placeholder=_("ユーザのフルネーム"), value=data.fullname, error=errors.fullname, classes=["control-medium"], is_required=True) }}
+  {{ form.input("email", id="field-email", label=_("Email（連絡可能なもの）"), type="email", placeholder=_("user@example.com"), value=data.email, error=errors.email, classes=["control-medium"], is_required=True) }}
+  {{ form.input("about", id="field-about", label=_("所属組織（日本語可）"), placeholder=_("所属組織"), value=data.about, error=errors.about, classes=["control-medium"], is_required=True) }}
+  {{ form.input("password1", id="field-password", label=_("パスワード（半角英数字、記号）"), type="password", placeholder="••••••••", value=data.password1, error=errors.password1, classes=["control-medium"], is_required=True) }}
+  {{ form.input("password2", id="field-confirm-password", label=_("パスワード確認"), type="password", placeholder="••••••••", value=data.password2, error=errors.password1, classes=["control-medium"], is_required=True) }}
 
   {% if g.recaptcha_publickey %}
     {% snippet "user/snippets/recaptcha.html", public_key=g.recaptcha_publickey %}
@@ -15,8 +16,14 @@
   {{ form.required_message() }}
 
   <div class="form-actions">
+    <div style="position: absolute;">
+       <a href="https://front.geospatial.jp/about/" target="_blank" rel="noopener noreferrer"> 
+          利用規約
+       </a>
+    </div>
     {% block form_actions %}
-    <button class="btn btn-primary" type="submit" name="save">{{ _("Create Account") }}</button>
+    <!-- <button class="btn btn-primary" type="submit" name="save">{{ _("Create Account") }}</button> -->
+    <button class="btn btn-primary" type="submit" name="save">利用規約に同意しアカウントを作成</button>
     {% endblock %}
   </div>
 </form>

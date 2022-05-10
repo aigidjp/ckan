@@ -7,6 +7,16 @@
 {% endblock %}
 
 {% block primary_content %}
+ {% if c.userobj.name %}
+   <div class="gspf-search-by-criteria" style="height: 50vh;">
+   <script type="text/javascript" language="JavaScript">
+      window.onload = function () {
+         window.location.href='/ckan/dataset';
+      }
+    </script>
+    <h3 style="text-align: center;margin-left: -460px;">ログイン済のため、データセット一覧へ画面遷移します。</h3>
+    </div>
+ {% else %}
   <article class="module">
     <div class="module-content">
       {% block primary_content_inner %}
@@ -17,9 +27,11 @@
       {% endblock %}
     </div>
   </article>
+ {% endif %}
 {% endblock %}
 
 {% block secondary_content %}
+ {% if not c.userobj.name %}
   {% block help %}
   <section class="module module-narrow module-shallow">
     {% block help_inner %}
@@ -30,4 +42,5 @@
     {% endblock %}
   </section>
   {% endblock %}
+ {% endif %}
 {% endblock %}

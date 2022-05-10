@@ -1,0 +1,46 @@
+{% import "macros/form.html" as form %}
+
+{% block content %}
+ {% if c.userobj.name %}
+   <div class="gspf-search-by-criteria" style="height: 50vh;">
+   <script type="text/javascript" language="JavaScript">
+      window.onload = function () {
+         window.location.href='/ckan/dataset';
+      }
+    </script>
+    <h3 style="text-align: center;margin-left: -460px;">ログイン済のため、データセット一覧へ画面遷移します。</h3>
+    </div>
+ {% endif %}
+{% endblock %}
+
+{% block form %}
+ {% if not c.userobj.name %}
+<form id="user-register-form" action="" method="post">
+  {{ form.errors(error_summary) }}
+  {{ form.input("name", id="field-username", label=_("Username"), placeholder=_("username"), value=data.name, error=errors.name, classes=["control-medium"], is_required=True) }}
+  {{ form.input("fullname", id="field-fullname", label=_("Full Name"), placeholder=_("ユーザのフルネーム"), value=data.fullname, error=errors.fullname, classes=["control-medium"], is_required=True) }}
+  {{ form.input("email", id="field-email", label=_("Email"), type="email", placeholder=_("user@example.com"), value=data.email, error=errors.email, classes=["control-medium"], is_required=True) }}
+  {{ form.input("about", id="field-about", label=_("所属組織"), placeholder=_("所属組織"), value=data.about, error=errors.about, classes=["control-medium"], is_required=True) }}
+  {{ form.input("password1", id="field-password", label=_("Password"), type="password", placeholder="••••••••", value=data.password1, error=errors.password1, classes=["control-medium"], is_required=True) }}
+  {{ form.input("password2", id="field-confirm-password", label=_("Confirm"), type="password", placeholder="••••••••", value=data.password2, error=errors.password1, classes=["control-medium"], is_required=True) }}
+
+  {% if g.recaptcha_publickey %}
+    {% snippet "user/snippets/recaptcha.html", public_key=g.recaptcha_publickey %}
+  {% endif %}
+
+  {{ form.required_message() }}
+
+  <div class="form-actions">
+    <div style="position: absolute;">
+       <a href="https://www.geospatial.jp/about/" target="_blank" rel="noopener noreferrer"> 
+          利用規約
+       </a>
+    </div>
+    {% block form_actions %}
+    <!-- <button class="btn btn-primary" type="submit" name="save">{{ _("Create Account") }}</button> -->
+    <button class="btn btn-primary" type="submit" name="save">利用規約に同意しアカウントを作成</button>
+    {% endblock %}
+  </div>
+</form>
+ {% endif %}
+{% endblock %}

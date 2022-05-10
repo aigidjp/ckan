@@ -199,20 +199,20 @@ class EditView(MethodView):
 
         if (data_dict[u'password1']
                 and data_dict[u'password2']) or email_changed:
-            identity = {
-                u'login': g.user,
-                u'password': data_dict[u'old_password']
-            }
+            #identity = {
+            #    u'login': g.user,
+            #    u'password': data_dict[u'old_password']
+            #}
             auth = authenticator.UsernamePasswordAuthenticator()
 
-            if auth.authenticate(request.environ, identity) != g.user:
-                errors = {
-                    u'oldpassword': [_(u'Password entered was incorrect')]
-                }
-                error_summary = {_(u'Old Password'): _(u'incorrect password')}\
-                    if not g.userobj.sysadmin \
-                    else {_(u'Sysadmin Password'): _(u'incorrect password')}
-                return self.get(id, data_dict, errors, error_summary)
+            #if auth.authenticate(request.environ, identity) != g.user:
+            #    errors = {
+            #        u'oldpassword': [_(u'Password entered was incorrect')]
+            #    }
+            #    error_summary = {_(u'Old Password'): _(u'incorrect password')}\
+            #        if not g.userobj.sysadmin \
+            #        else {_(u'Sysadmin Password'): _(u'incorrect password')}
+            #    return self.get(id, data_dict, errors, error_summary)
 
         try:
             user = logic.get_action(u'user_update')(context, data_dict)
@@ -568,14 +568,14 @@ class RequestResetView(MethodView):
                 h.flash_error(_(u'Error sending the email. Try again later '
                                 'or contact an administrator for help'))
                 log.exception(e)
-                return h.redirect_to(u'/')
+                return h.redirect_to(u'/ckan/dataset')
 
         # always tell the user it succeeded, because otherwise we reveal
         # which accounts exist or not
         h.flash_success(
             _(u'A reset link has been emailed to you '
               '(unless the account specified does not exist)'))
-        return h.redirect_to(u'/')
+        return h.redirect_to(u'/ckan/dataset')
 
     def get(self):
         self._prepare()

@@ -3,7 +3,17 @@
 
 {% set logout_url = h.url_for('user.logout') %}
 
-{% block actions %}{% endblock %}
+{#% block actions %#}
+{% block content %}
+   <div class="gspf-search-by-criteria" style="height: 50vh;">
+   <script type="text/javascript" language="JavaScript">
+      window.onload = function () {
+         window.location.href='/ckan/dataset';
+      }
+    </script>
+    <h3 style="text-align: center;margin-left: -460px;">ログイン済のため、データセット一覧へ画面遷移します。</h3>
+    </div>
+{% endblock %}
 
 {% block form %}
   <div class="alert alert-danger">{{ _("You're already logged in as {user}.").format(user=g.user) }} <a href="{{ logout_url }}">{{ _('Logout') }}</a>?</div>

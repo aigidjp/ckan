@@ -3151,7 +3151,7 @@ msgstr ""
 
 #: ckan/templates/organization/snippets/organization_form.html:10
 msgid "My Organization"
-msgstr "私の組織"
+msgstr "組織"
 
 #: ckan/templates/organization/snippets/organization_form.html:19
 msgid "A little information about my organization..."
@@ -4001,7 +4001,7 @@ msgstr "私のデータセット"
 #: ckan/templates/user/dashboard.html:21
 #: ckan/templates/user/dashboard_organizations.html:12
 msgid "My Organizations"
-msgstr "私の組織"
+msgstr "組織"
 
 #: ckan/templates/user/dashboard.html:22
 #: ckan/templates/user/dashboard_groups.html:12
@@ -4044,9 +4044,8 @@ msgid "Account Info"
 msgstr "アカウント情報"
 
 #: ckan/templates/user/edit.html:19
-msgid ""
-" Your profile lets other CKAN users know about who you are and what you do. "
-msgstr "プロフィールによって、他のCKANユーザにあなたが何者で、何をしているのかを知らせることができます"
+msgid "Your profile lets other CKAN users know about who you are and what you do."
+msgstr "プロフィールによって、他のCKANユーザにあなたについての基本情報を知らせることができます"
 
 #: ckan/templates/user/edit_user_form.html:7
 msgid "Change details"
@@ -4190,7 +4189,7 @@ msgstr "新規登録しませんか？"
 
 #: ckan/templates/user/new.html:28
 msgid "Create datasets, groups and other exciting things"
-msgstr "データセット、グループ等を作成しましょう"
+msgstr "ユーザ登録によりダウンロード可能なデータを増やすことや、G空間情報センターの情報発信をメールにて受け取ることができます。"
 
 #: ckan/templates/user/new_user_form.html:5
 msgid "username"
@@ -4266,17 +4265,15 @@ msgstr "パスワードをリセットしてください"
 
 #: ckan/templates/user/request_reset.html:17
 msgid "Email or username"
-msgstr ""
+msgstr "メールアドレスorユーザ名"
 
 #: ckan/templates/user/request_reset.html:22
 msgid "Request Reset"
-msgstr ""
+msgstr "メール送信"
 
 #: ckan/templates/user/request_reset.html:38
-msgid ""
-"Enter your email address or username into the box and we will send you an "
-"email with a link to enter a new password. "
-msgstr ""
+msgid "Enter your email address or username into the box and we will send you an email with a link to enter a new password."
+msgstr "メールアドレスまたはユーザ名を入力すると、新しいパスワードを入力するためのリンクが記載されたメールが送信されます"
 
 #: ckan/templates/user/snippets/followee_dropdown.html:15
 #: ckan/templates/user/snippets/followee_dropdown.html:16
@@ -4313,7 +4310,7 @@ msgstr ""
 msgid ""
 "A reset link has been emailed to you (unless the account specified does not "
 "exist)"
-msgstr ""
+msgstr "パスワードリセットのメールを送付しました。"
 
 #: ckan/views/user.py:611
 msgid "Your password must be 8 characters or longer."
